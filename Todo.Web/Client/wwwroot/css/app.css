@@ -2,6 +2,30 @@ html {
     font-size: 14px;
 }
 
+:root {
+    --app-bg: #ffffff;
+    --app-text: #1f2937;
+    --app-muted-text: #4b5563;
+    --app-input-bg: #ffffff;
+    --app-input-border: #ced4da;
+    --app-list-bg: #ffffff;
+    --app-list-border: #dee2e6;
+    --app-link: #0d6efd;
+    color-scheme: light;
+}
+
+html[data-theme='dark'] {
+    --app-bg: #121826;
+    --app-text: #e5e7eb;
+    --app-muted-text: #cbd5e1;
+    --app-input-bg: #1f2937;
+    --app-input-border: #334155;
+    --app-list-bg: #1f2937;
+    --app-list-border: #334155;
+    --app-link: #8bb9ff;
+    color-scheme: dark;
+}
+
 @media (min-width: 768px) {
     html {
         font-size: 16px;
@@ -19,6 +43,62 @@ html {
 
 body {
     margin-bottom: 60px;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+a {
+    color: var(--app-link);
+}
+
+.form-label,
+h6,
+.nav-item {
+    color: var(--app-text);
+}
+
+.list-group-item {
+    background-color: var(--app-list-bg);
+    color: var(--app-text);
+    border-color: var(--app-list-border);
+}
+
+.form-control {
+    background-color: var(--app-input-bg);
+    color: var(--app-text);
+    border-color: var(--app-input-border);
+}
+
+.form-control::placeholder {
+    color: var(--app-muted-text);
+}
+
+.form-control:focus {
+    background-color: var(--app-input-bg);
+    color: var(--app-text);
+}
+
+html[data-theme='dark'] .btn-secondary {
+    background-color: #334155;
+    border-color: #475569;
+}
+
+html[data-theme='dark'] .btn-outline-secondary {
+    color: #e5e7eb;
+    border-color: #94a3b8;
+}
+
+html[data-theme='dark'] .btn-outline-secondary:hover {
+    background-color: #475569;
+    border-color: #94a3b8;
+    color: #f8fafc;
+}
+
+html[data-theme='dark'] .alert-danger {
+    color: #fecaca;
+    background-color: #7f1d1d;
+    border-color: #991b1b;
 }
 .content {
     padding-top: 1.1rem;
@@ -70,4 +150,3 @@ body {
     .blazor-error-boundary::after {
         content: "An error has occurred."
     }
-
